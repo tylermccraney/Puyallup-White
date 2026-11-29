@@ -65,8 +65,6 @@ Just like STRUCTURE, ADMIXTURE requires you to specify ${K}$ (the assumed number
 We convert the genotype matrix into binary PLINK format (.bed/.bim/.fam), run ADMIXTURE, and then import the .Q files (containing estimated ancestry proportions per individual) into R for plotting and summary.    
 
 ```{r, echo=FALSE}
-library(tidyverse)
-
 gdatw <- 
   readRDS("../admixture/gdatw2.RDS")
 
@@ -263,17 +261,20 @@ tibl2s$collection <-
   factor(
     tibl2s$collection, 
     levels=c(
-      "Green_R_Fall_98HB_Baseline", "White_R_Spring_06KK_Baseline", 
-      "Voights_C_H_Fall_08HZ_Baseline", "Soos_C_H_Fall_10JX_Baseline", 
+      "Green_R_Fall_98HB_Baseline", 
+      "Voights_C_H_Fall_08HZ_Baseline", 
+      "Soos_C_H_Fall_10JX_Baseline", 
       "Green_R_Soos_C_H_Fall_12IP_Baseline", 
+      "Minter_C_Fall_23LR_Baseline", 
+      "White_R_Spring_06KK_Baseline", 
+      "Hupp_S_Spring_23LQ_Baseline", 
+      "White_R_Spring_24ND_Baseline", 
+      "White_R_Spring_25NI_Baseline", 
       "White_R_Spring_21LC", "White_R_Unknown_21LC", "White_R_Fall_21LC", 
       "White_R_Spring_22LL", "White_R_Unknown_22LL", "White_R_Fall_22LL", 
       "White_R_Spring_23LI", "White_R_Unknown_23LI", "White_R_Fall_23LI", 
-      "Minter_C_Fall_23LR_Baseline", "Hupp_S_Spring_23LQ_Baseline", 
       "White_R_Spring_24ND", "White_R_Unknown_24ND", "White_R_Fall_24ND", 
-      "White_R_Spring_24ND_Baseline", 
       "White_R_Spring_25NI", "White_R_Unknown_25NI", "White_R_Fall_25NI", 
-      "White_R_Spring_25NI_Baseline", 
       "White_R_Spring_26ON", "White_R_Unknown_26ON", "White_R_Fall_26ON"), 
     ordered=TRUE)
   
@@ -281,34 +282,40 @@ tibl2s$year <-
   factor(
     tibl2s$collection, 
     levels=c(
-      "Green_R_Fall_98HB_Baseline", "White_R_Spring_06KK_Baseline", 
-      "Voights_C_H_Fall_08HZ_Baseline", "Soos_C_H_Fall_10JX_Baseline", 
+      "Green_R_Fall_98HB_Baseline", 
+      "Voights_C_H_Fall_08HZ_Baseline", 
+      "Soos_C_H_Fall_10JX_Baseline", 
       "Green_R_Soos_C_H_Fall_12IP_Baseline", 
+      "Minter_C_Fall_23LR_Baseline", 
+      "White_R_Spring_06KK_Baseline", 
+      "Hupp_S_Spring_23LQ_Baseline", 
+      "White_R_Spring_24ND_Baseline", 
+      "White_R_Spring_25NI_Baseline", 
       "White_R_Spring_21LC", "White_R_Unknown_21LC", "White_R_Fall_21LC", 
       "White_R_Spring_22LL", "White_R_Unknown_22LL", "White_R_Fall_22LL", 
       "White_R_Spring_23LI", "White_R_Unknown_23LI", "White_R_Fall_23LI", 
-      "Minter_C_Fall_23LR_Baseline", "Hupp_S_Spring_23LQ_Baseline", 
       "White_R_Spring_24ND", "White_R_Unknown_24ND", "White_R_Fall_24ND", 
-      "White_R_Spring_24ND_Baseline", 
       "White_R_Spring_25NI", "White_R_Unknown_25NI", "White_R_Fall_25NI", 
-      "White_R_Spring_25NI_Baseline", 
       "White_R_Spring_26ON", "White_R_Unknown_26ON", "White_R_Fall_26ON"), 
     labels=c(
-      1998, 2006, 2008, 2010, 2012, 
-      2021, 2021, 2021, 
-      2022, 2022, 2022, 
-      2023, 2023, 2023, 2023, 2023, 
-      2024, 2024, 2024, 2024, 
-      2025, 2025, 2025, 2025, 
+      1998, 
+      2008,
+      2010,
+      2012,
+      2023,
+      2006,
+      2023,
+      2024,
+      2025,
+      2021, 2021, 2021,
+      2022, 2022, 2022,
+      2023, 2023, 2023,
+      2024, 2024, 2024,
+      2025, 2025, 2025,
       2026, 2026, 2026)) |> 
   as.character() |> 
   as.numeric()
 
-# table(tibl2s$year, tibl2s$Q, useNA="ifany")
-# 
-# table(tibl2s$ASSIGNMENT, tibl2s$Q, useNA="ifany")
-# 
-# table(tibl2s$collection, tibl2s$Q, useNA="ifany")
 ```
 
 
@@ -335,10 +342,19 @@ gg4
 Let's take a closer look at the baseline samples.   
 
 ```{r, echo=FALSE}
-table(filter(tibl2s, BASELINE==TRUE)$collection |> fct_drop(), filter(tibl2s, BASELINE==TRUE)$Q, useNA="ifany")[-2, ]
+table(filter(tibl2s, BASELINE==TRUE)$collection |> fct_drop(), filter(tibl2s, BASELINE==TRUE)$Q, useNA="ifany")
 ```
 
-It looks like the Hupp Springs 'Spring' and Minter Creek 'Fall' baseline samples might contain more hybrid individuals than the other baseline samples.  
+It looks like the Minter Creek 'Fall' and Hupp Springs 'Spring' baseline samples might contain more hybrid individuals than the other baseline samples.  
+
+```{r, echo=FALSE}
+ggplot(tibl2s |> filter(BASELINE==TRUE), aes(x=Q, y=fct_rev(collection), color=Q)) + 
+  geom_count() + 
+  labs(title="Baseline Samples (WRS + GRF)", x="Ancestry Classification", y=NULL) +
+  # scale_x_continuous(breaks=day_breaks$day, labels=day_breaks$label) +
+  scale_color_manual(values=hcl.colors(3)) + 
+  theme(legend.position="none")
+```
 
 ### Ancestry classification of WRS NORs
 

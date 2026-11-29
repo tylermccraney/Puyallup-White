@@ -170,13 +170,16 @@ Let’s take a closer look at the baseline samples.
     ##   Soos_C_H_Fall_10JX_Baseline              0      2   37
     ##   Green_R_Soos_C_H_Fall_12IP_Baseline      0      3   38
     ##   Minter_C_Fall_23LR_Baseline              1      9   85
+    ##   White_R_Spring_06KK_Baseline            45      1    0
     ##   Hupp_S_Spring_23LQ_Baseline             89      7    0
     ##   White_R_Spring_24ND_Baseline            40      2    0
     ##   White_R_Spring_25NI_Baseline            40      1    0
 
-It looks like the Hupp Springs ‘Spring’ and Minter Creek ‘Fall’ baseline
+It looks like the Minter Creek ‘Fall’ and Hupp Springs ‘Spring’ baseline
 samples might contain more hybrid individuals than the other baseline
 samples.
+
+![](ancestry-models3_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
 
 ### Ancestry classification of WRS NORs
 
@@ -207,7 +210,7 @@ appear admixed).
 
 We can visualize a summary of these results with `ggplot`.
 
-![](ancestry-models3_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
+![](ancestry-models3_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 Let’s see how these assignment-x-ancestry cross comparisons vary by year
 for WRS NORs.
@@ -247,7 +250,7 @@ Let’s wrap up this section by plotting the distribution of GSI
 assignments and ancestry classes by arrival time at the Buckley Trap
 (only for dates 2021–2024).
 
-![](ancestry-models3_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
+![](ancestry-models3_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
 
 The GSI assignments and ancestry classifications look similar overall.
 The distribution of ancestry classifications is perhaps slightly more
@@ -270,12 +273,12 @@ grep -h CV NOR3_log* > NOR3_log.txt
 When the GRF fish are excluded, there is little support for WRS NORs
 having ancestry from more than one ancestral population.
 
-![](ancestry-models3_files/figure-gfm/unnamed-chunk-19-1.png)<!-- -->
+![](ancestry-models3_files/figure-gfm/unnamed-chunk-20-1.png)<!-- -->
 
 But let’s plot ${K} = 2$ barplot just in case there’s some interesting
 pattern to see.
 
-![](ancestry-models3_files/figure-gfm/unnamed-chunk-20-1.png)<!-- -->
+![](ancestry-models3_files/figure-gfm/unnamed-chunk-21-1.png)<!-- -->
 
 <!-- Is there any pattern in the NOR-only ${K} = 2$ barplot.? When I look at the 'Spring'-assigned fish, I see individuals with 0.0--1.0 _Spring_ ancestry. However, when I look at the 'Unknown' (Unassigned), I see several individuals with 0.0 _Spring_ ancestry and only 1 individual with 1.0 _Spring_ ancestry. Finally, when look at the 'Fall'-asigned fish, I see many individuals with 0.0 _Spring_ ancestry and no individuals with 1.0 _Spring_ ancestry.          -->
 
