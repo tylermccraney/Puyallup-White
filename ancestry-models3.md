@@ -46,7 +46,7 @@ cd /Users/tylermccraney/Google\ Drive/My\ Drive/Puyallup-White/admixture
 
 plink --file gdatw3 --make-bed --out gdatw3
 
-for K in 1 2 3 4; do admixture -s $RANDOM --cv=10 gdatw3.bed $K | tee gdatw3_log${K}.out; done
+for K in 1 2 3 4; do seed=$RANDOM; admixture -s $seed -j9 --cv=10 gdatw3.bed $K | tee gdatw3_log${K}.out; done
 
 grep -h CV gdatw3_log* > gdatw3_log.txt
 ```
@@ -69,26 +69,25 @@ The barplot for ${K} = 2^*$ shows the best statistical fit, and I don’t
 see any patterns in the ${K} = 3$ barplot that would suggest the
 presence of more than two ancestral populations.
 
-### Interpretation of ancestry barplots
+### Interpretation of mixed-ancestry barplots
 
 At ${K} = 2^*$, Baseline Spring and ‘Spring’-assigned NORs have
-*Spring-like* ancestry, whereas the Baseline Fall has *Fall-like*
-ancestry. The ‘Fall’-assigned NOR ancestry appears intermediary to
-*Spring-* and *Fall-like*. The ‘Unknown’ fish (i.e., fish with posterior
-probability of GSI assignment to ‘Spring’ or ‘Fall’ reporting groups
-\<0.8) appear to have ancestry intermediate to the ‘Spring’- and
-‘Fall’-assigned NORs.
+Spring-like ancestry, whereas the Baseline Fall has Fall-like ancestry.
+The ‘Fall’-assigned NOR ancestry appears intermediary to Spring- and
+Fall-like. The ‘Unknown’ fish (i.e., fish with posterior probability of
+GSI assignment to ‘Spring’ or ‘Fall’ reporting groups \<0.8) appear to
+have ancestry that is intermediate to ‘Spring’- and ‘Fall’-assigned
+NORs.
 
-Now the question becomes, *what evolutionary or demographic processes
-could have produced this pattern?*. One possible answer is
-hybridization. However, a mixed-color bar plot does not uniquely prove
-recent hybridization. The ADMIXTURE clustering algorithm reconstructs
-allele frequencies by minimizing Hardy-Weinberg and Linkage
-Disequilibrium (LD). Therefore, several different evolutionary and
-demographic scenarios can produce the same pattern of mixed ancestry.
-Here are a few common examples for White River Spring (WRS)
-baseline+NORs and Green River Fall (GRF) baseline samples that could be
-difficult to distinguish:
+*What evolutionary or demographic processes could have produced this
+pattern?*. One possible answer is hybridization. However, a mixed-color
+bar plot does not uniquely prove recent hybridization. The ADMIXTURE
+clustering algorithm reconstructs allele frequencies by minimizing
+Hardy-Weinberg and Linkage Disequilibrium (LD). Therefore, several
+different evolutionary and demographic scenarios can produce the same
+pattern of mixed ancestry. Here are a few common examples for White
+River Spring (WRS) baseline+NORs and Green River Fall (GRF) baseline
+samples that could be difficult to distinguish:
 
 1.  If recent admixture occurred (true hybridization), then WRS and GRF
     were historically isolated, genetically differentiated parental
@@ -124,13 +123,13 @@ interpretation of results.
 ### Classify fish as ‘Spring’, ‘Hybrid’, or ‘Fall’ based on their proportion of ancestry
 
 In this section I apply a 80% threshold to classify fish as ‘Spring’,
-‘Hybrid’, or ‘Fall’ by their fraction of *Spring-like* ancestry. Then I
-compare the ancestry-based classes to the GSI-based assignments.
+‘Hybrid’, or ‘Fall’ by their fraction of ancestry. Then I compare the
+ancestry-based classes to the GSI-based assignments.
 
 We can visualize what these classes look like by sorting fish by their
-spring-like population ancestry. The ‘Spring’ class is defined by
-1.0–0.6 spring ancestry, the ‘Hybrid’ class by 0.6–0.4 spring ancestry,
-and the ‘Fall’ class by 0.4–0.0 spring ancestry.
+spring-like (purple) population ancestry. The ‘Spring’ class is defined
+by 1.0–0.6 ancestry, the ‘Hybrid’ class by 0.6–0.4 ancestry, and the
+‘Fall’ class by 0.4–0.0 ancestry.
 
 ![](ancestry-models3_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
 
@@ -152,11 +151,11 @@ mixtures on).
     ##   Spring    214     11    0
     ##   Fall        1     18  237
 
-It looks like the two baseline reporting groups correspond to ‘Spring’
-and ‘Fall’ ancestry classes reasonably well. For example, only one
-‘Fall’ reporting group baseline fish was classified as ‘Spring’ by it’s
-ancestry. On the other hand, several fish were classified as ‘Hybrid’
-although they are from the ‘Spring’ or ‘Fall’ baseline reporting group.
+The two baseline reporting groups correspond to ‘Spring’ and ‘Fall’
+ancestry classes reasonably well. For example, only one ‘Fall’ reporting
+group baseline fish was classified as ‘Spring’ by it’s ancestry.
+However, several fish are classified as ‘Hybrid’ even though they belong
+to the ‘Spring’ or ‘Fall’ baseline reporting group.
 
 We can plot these results in `ggplot`.
 
@@ -175,14 +174,14 @@ Let’s take a closer look at the baseline samples.
     ##   White_R_Spring_24ND_Baseline            40      2    0
     ##   White_R_Spring_25NI_Baseline            40      1    0
 
-Okay, it looks like the Hupp Springs ‘Spring’ and Minter Creek ‘Fall’
-baseline samples might contain more hybrid individuals than the other
-baseline samples.
+It looks like the Hupp Springs ‘Spring’ and Minter Creek ‘Fall’ baseline
+samples might contain more hybrid individuals than the other baseline
+samples.
 
 ### Ancestry classification of WRS NORs
 
 Let’s compare results for the White River Spring (WRS) NOR fish with the
-ancestry classes (same as above).
+ancestry classes defined above.
 
     ##          
     ##           Spring Hybrid Fall
@@ -190,28 +189,27 @@ ancestry classes (same as above).
     ##   Unknown     15     19    2
     ##   Fall        10     33   15
 
-White River NOR assignment counts (Rubias) are in rows and the ancestry
+White River NOR assignment counts (GSI) are in rows and the ancestry
 classification counts (ADMIXTURE) are in columns. We see n=712
 ‘Spring’-assigned fish are also classified as ‘Spring’ by their
 ancestry, whereas n=29 of the ‘Spring’-assigned fish are classified as
 ‘Hybrid’ by their ancestry.
 
-For the n=36 ‘Unknown’ fish (i.e., fish with posterior probability of
-GSI assignment to ‘Spring’ or ‘Fall’ reporting groups \<0.8), we see
-many of these fish are classified as either pure ‘Spring’ (n=15) or pure
-‘Fall’ (n=2).
+Many of the n=36 ‘Unknown’ fish (i.e., fish with posterior probability
+of GSI assignment to ‘Spring’ or ‘Fall’ reporting groups \<0.8) are
+classified as either ‘Spring’ (n=15) or ‘Fall’ (n=2) by ancestry.
 
-Results for the n=58 ‘Fall’-assigned fish are interesting. We see that
-most of the ‘Fall’-assigned fish are classified as either ‘Hybrid’
-(n=33) or pure ‘Spring’ (n=10) by their ancestry. This result is
-consistent with my observation of these individuals in the ${K} = 2^*$
-barplot (i.e., they appear admixed).
+Results for the n=58 ‘Fall’-assigned fish are interesting. Most of the
+‘Fall’-assigned fish are classified as either ‘Hybrid’ (n=33) or
+‘Spring’ (n=10) by their ancestry. This result is consistent with my
+observation of these individuals in the ${K} = 2^*$ barplot (i.e., they
+appear admixed).
 
 We can visualize a summary of these results with `ggplot`.
 
 ![](ancestry-models3_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
 
-Let’s see how these assignment-X-ancestry cross-comparisons vary by year
+Let’s see how these assignment*X*ancestry cross-comparisons vary by year
 for WRS NORs.
 
     ##                       
@@ -235,17 +233,16 @@ for WRS NORs.
     ##   White_R_Unknown_26ON      0      2    0
     ##   White_R_Fall_26ON         0      3    2
 
-I’m going to say it looks like something might have changed with GSI
+It looks like something may have changed with genotyping or GSI
 assignments around 2024–2025, and then again in 2026. For instance, the
-cross-tab counts appear relatively stable for 2021–2023, but then
-there’s a big jump in ‘Fall’ assignments 2024–2025 which are
-predominantly classified ‘Hybrid’ by ancestry (some are ‘Spring’ by
-ancestry as well). Then in 2026, it looks like an abrupt increase in
-‘Spring’ GSI assignments that are ‘Hybrid’ by ancestry, however the
-relative frequency of fish classified ‘Spring’, ‘Hybrid’, and ‘Fall’
-appears stable over all these years. I’d say it warrants further
-investigation, but at least this demonstrates how valuable it can be to
-repeat analyses using alternative methods.
+cross-tab counts appear stable for 2021–2023, but then there’s a jump in
+‘Fall’ assignments 2024–2025 which are predominantly classified ‘Hybrid’
+by ancestry (some are ‘Spring’ by ancestry as well). Then in 2026, it
+looks like an increase in ‘Spring’ GSI assignments that are ‘Hybrid’ by
+ancestry, however the relative frequency of fish classified ‘Spring’,
+‘Hybrid’, and ‘Fall’ appears stable over all these years. I’d say it
+might warrant further investigation. At least this demonstrates how
+valuable it can be to repeat analyses using alternative methods.
 
 Let’s wrap up this section by plotting the distribution of GSI
 assignments and ancestry classes by arrival time at the Buckley Trap
@@ -255,21 +252,20 @@ assignments and ancestry classes by arrival time at the Buckley Trap
 
 The GSI assignments and ancestry classifications look similar overall.
 The distribution of ancestry classifications is perhaps slightly more
-organized by arrival time (i.e., less protracted).
+punctuated.
 
 ### Ancestry Model of WRS NORs
 
-Let’s see if ADMIXTURE can put the White River NORs into 2 ancestral
+Let’s see if ADMIXTURE can put the WRS NORs into 2 ancestral
 populations. In other words, lets see if there’s any support for
-splitting these phenotypically spring-run fish (i.e., most returned
-between Jun-01 and Aug-01) into ‘Spring’ and ‘Fall’ populations.
+splitting these fish into ‘Spring’ and ‘Fall’ populations.
 
 ``` bash
 plink --file NOR3 --make-bed --out NOR3
 
-for K in 1 2 3 4; do admixture -s $RANDOM --cv=10 NOR3.bed $K | tee NOR3_log${K}.out; done
+for K in 1 2 3 4; do seed=$RANDOM; admixture -s $seed -j9 --cv=10 NOR3.bed $K | tee NOR3_log${K}.out; done
 
-grep -h CV NOR3_log*  > NOR3_log.txt
+grep -h CV NOR3_log* > NOR3_log.txt
 ```
 
 When the GRF fish are excluded, there is little support for WRS NORs
@@ -282,28 +278,26 @@ pattern to see.
 
 ![](ancestry-models3_files/figure-gfm/unnamed-chunk-20-1.png)<!-- -->
 
-Hmmm…. there might be a pattern in the NOR-only ${K} = 2$ barplot. When
-I look at the ‘Spring’-assigned fish, I see individuals with 0.0–1.0
-*Spring* ancestry. However, when I look at the ‘Unknown’ (Unassigned), I
-see several individuals with 0.0 *Spring* ancestry and only 1 individual
-with 1.0 *Spring* ancestry. Finally, when look at the ‘Fall’-asigned
-fish, I see many individuals with 0.0 *Spring* ancestry and no
-individuals with 1.0 *Spring* ancestry.
+<!-- Is there any pattern in the NOR-only ${K} = 2$ barplot.? When I look at the 'Spring'-assigned fish, I see individuals with 0.0--1.0 _Spring_ ancestry. However, when I look at the 'Unknown' (Unassigned), I see several individuals with 0.0 _Spring_ ancestry and only 1 individual with 1.0 _Spring_ ancestry. Finally, when look at the 'Fall'-asigned fish, I see many individuals with 0.0 _Spring_ ancestry and no individuals with 1.0 _Spring_ ancestry.          -->
 
-It’s interesting how ancestry of these phenotypically-spring White River
-NORs with ‘Unknown’ and ‘Fall’ run GSI assignments appears more
-fall-like when the phenotypically-fall run baseline fish are included. I
-wonder if that could be an artifact of incomplete sampling ancestral
-population genetic diversity, where the closest ancestor of White River
-Spring Chinook Salmon is unsampled.
+I don’t see any patterning in the mixed-ancestry barplot above. For
+example, I see fish with 0.0–1.0 ancestry in all 3 GSI assignments.
+
+The ancestry of these phenotypically-spring White River NORs with
+‘Unknown’ and ‘Fall’ run GSI assignments appears more fall-like when the
+phenotypically-fall run baseline fish are included. I wonder if that
+could be due to incomplete sampling of ancestral population genetic
+diversity, where the closest ancestor of White River Spring Chinook
+Salmon is not sampled.
 
 ### Final thoughts
 
-I hypothesize the WRS ‘Fall’-assigned NORs are actually F1 hybrids of
-WRS and some other population (possibly GRF, or maybe local Puyallup
-River fall), and the ‘Unknown’ WRS NORs are progeny of the F1 hybrids
-that backcrossed with WRS. I would like to test this hypothesis with a
-Parentage Based Tagging (PBT) study of WRS NORs and HORs together with
-GRF. Furthermore, I’d like to compare genetic diversity of the
-*GREB1L/ROCK1* region (33 linked SNPs) to the neutral genetic background
-analyzed here (~250 SNPs).
+One could hypothesize the WRS ‘Fall’-assigned NORs are actually F1
+hybrids of WRS and some other population (possibly GRF, or maybe local
+Puyallup River fall), and the ‘Unknown’ WRS NORs are progeny of the F1
+hybrids that backcrossed with WRS. However, one must also consider the
+scenario of a population bottleneck of WRS. Parentage Based Tagging
+(PBT) of WRS NORs and HORs together with GRF could provide some answers
+regarding the source of putative hybrids. Additionally, one may want to
+compare genetic diversity of the *GREB1L/ROCK1* region (33 linked SNPs)
+to the neutral genetic background analyzed here (~250 SNPs).
