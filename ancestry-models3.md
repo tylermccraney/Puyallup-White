@@ -209,7 +209,7 @@ We can visualize a summary of these results with `ggplot`.
 
 ![](ancestry-models3_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
 
-Let’s see how these assignment*X*ancestry cross-comparisons vary by year
+Let’s see how these assignment-x-ancestry cross comparisons vary by year
 for WRS NORs.
 
     ##                       

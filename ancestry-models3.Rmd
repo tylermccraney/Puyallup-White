@@ -323,11 +323,11 @@ We can plot these results in `ggplot`.
 
 ```{r, echo=FALSE}
 gg4 <- 
-  ggplot(tibl2s |> filter(BASELINE==TRUE), aes(x=ASSIGNMENT, fill=Q)) + 
+  ggplot(tibl2s |> filter(BASELINE==TRUE), aes(fill=ASSIGNMENT, x=Q)) + 
   geom_bar(position="fill") + 
-  labs(title="Baseline Samples (WRS + GRF)", x="GSI Reporting Group", y="Proportion") +
+  labs(title="Baseline Samples (WRS + GRF)", x="Ancestry Classification", y="Proportion") +
   # scale_x_continuous(breaks=day_breaks$day, labels=day_breaks$label) +
-  scale_fill_manual(name="Ancestry\nClassification", values=hcl.colors(3))
+  scale_fill_manual(name="GSI\nReporting\nGroup", values=hcl.colors(3)[-2])
 
 gg4
 ```
@@ -358,16 +358,16 @@ We can visualize a summary of these results with `ggplot`.
 
 ```{r, echo=FALSE}
 gg5 <- 
-  ggplot(tibl2s |> filter(BASELINE==FALSE), aes(x=ASSIGNMENT, fill=Q)) + 
+  ggplot(tibl2s |> filter(BASELINE==FALSE), aes(fill=ASSIGNMENT, x=Q)) + 
   geom_bar(position="fill") + 
-  labs(title="WRS NORs 2009-2026", x="GSI Assignment", y="Proportion") +
+  labs(title="WRS NORs 2009-2026", x="Ancestry Classification", y="Proportion") +
   # scale_x_continuous(breaks=day_breaks$day, labels=day_breaks$label) +
-  scale_fill_manual(name="Ancestry\nClassification", values=hcl.colors(3))
+  scale_fill_manual(name="GSI\nAssignment", values=hcl.colors(3))
 
 gg5
 ```
 
-Let's see how these assignment*X*ancestry cross-comparisons vary by year for WRS NORs.  
+Let's see how these assignment-x-ancestry cross comparisons vary by year for WRS NORs.  
 
 ```{r, echo=FALSE}
 table(filter(tibl2s, BASELINE==FALSE)$collection |> fct_drop(), filter(tibl2s, BASELINE==FALSE)$Q, useNA="ifany")
