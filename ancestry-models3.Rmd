@@ -269,7 +269,7 @@ tibl2s$collection <-
       "White_R_Spring_21LC", "White_R_Unknown_21LC", "White_R_Fall_21LC", 
       "White_R_Spring_22LL", "White_R_Unknown_22LL", "White_R_Fall_22LL", 
       "White_R_Spring_23LI", "White_R_Unknown_23LI", "White_R_Fall_23LI", 
-      "Hupp_S_Spring_23LQ_Baseline", "Minter_C_Fall_23LR_Baseline", 
+      "Minter_C_Fall_23LR_Baseline", "Hupp_S_Spring_23LQ_Baseline", 
       "White_R_Spring_24ND", "White_R_Unknown_24ND", "White_R_Fall_24ND", 
       "White_R_Spring_24ND_Baseline", 
       "White_R_Spring_25NI", "White_R_Unknown_25NI", "White_R_Fall_25NI", 
@@ -287,7 +287,7 @@ tibl2s$year <-
       "White_R_Spring_21LC", "White_R_Unknown_21LC", "White_R_Fall_21LC", 
       "White_R_Spring_22LL", "White_R_Unknown_22LL", "White_R_Fall_22LL", 
       "White_R_Spring_23LI", "White_R_Unknown_23LI", "White_R_Fall_23LI", 
-      "Hupp_S_Spring_23LQ_Baseline", "Minter_C_Fall_23LR_Baseline", 
+      "Minter_C_Fall_23LR_Baseline", "Hupp_S_Spring_23LQ_Baseline", 
       "White_R_Spring_24ND", "White_R_Unknown_24ND", "White_R_Fall_24ND", 
       "White_R_Spring_24ND_Baseline", 
       "White_R_Spring_25NI", "White_R_Unknown_25NI", "White_R_Fall_25NI", 
@@ -373,7 +373,7 @@ Let's see how these assignment-x-ancestry cross comparisons vary by year for WRS
 table(filter(tibl2s, BASELINE==FALSE)$collection |> fct_drop(), filter(tibl2s, BASELINE==FALSE)$Q, useNA="ifany")
 ```
 
-It looks like something may have changed with genotyping or GSI assignments around 2024--2025, and then again in 2026. For instance, the cross-tab counts appear stable for 2021--2023, but then there's a jump in 'Fall' assignments 2024--2025 which are predominantly classified 'Hybrid' by ancestry (some are 'Spring' by ancestry as well). Then in 2026, it looks like an increase in 'Spring' GSI assignments that are 'Hybrid' by ancestry, however the relative frequency of fish classified 'Spring', 'Hybrid', and 'Fall' appears stable over all these years. I'd say it might warrant further investigation. At least this demonstrates how valuable it can be to repeat analyses using alternative methods.        
+It looks like something may have changed with genotyping or GSI assignments around 2024--2025, and then again in 2026. For instance, the cross-tab counts appear stable for 2021--2023, but then there's a jump in 'Fall' assignments 2024--2025 which are predominantly classified 'Hybrid' by ancestry (some are 'Spring' by ancestry as well). Then in 2026, it looks like an increase in 'Spring' GSI assignments that are 'Hybrid' by ancestry, however the relative frequency of fish classified 'Spring', 'Hybrid', and 'Fall' appears stable over all these years. I'd say it might warrant further investigation.         
 
 
 Let's wrap up this section by plotting the distribution of GSI assignments and ancestry classes by arrival time at the Buckley Trap (only for dates 2021--2024).   

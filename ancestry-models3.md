@@ -169,8 +169,8 @@ Let’s take a closer look at the baseline samples.
     ##   Voights_C_H_Fall_08HZ_Baseline           0      3   39
     ##   Soos_C_H_Fall_10JX_Baseline              0      2   37
     ##   Green_R_Soos_C_H_Fall_12IP_Baseline      0      3   38
-    ##   Hupp_S_Spring_23LQ_Baseline             89      7    0
     ##   Minter_C_Fall_23LR_Baseline              1      9   85
+    ##   Hupp_S_Spring_23LQ_Baseline             89      7    0
     ##   White_R_Spring_24ND_Baseline            40      2    0
     ##   White_R_Spring_25NI_Baseline            40      1    0
 
@@ -241,8 +241,7 @@ by ancestry (some are ‘Spring’ by ancestry as well). Then in 2026, it
 looks like an increase in ‘Spring’ GSI assignments that are ‘Hybrid’ by
 ancestry, however the relative frequency of fish classified ‘Spring’,
 ‘Hybrid’, and ‘Fall’ appears stable over all these years. I’d say it
-might warrant further investigation. At least this demonstrates how
-valuable it can be to repeat analyses using alternative methods.
+might warrant further investigation.
 
 Let’s wrap up this section by plotting the distribution of GSI
 assignments and ancestry classes by arrival time at the Buckley Trap
