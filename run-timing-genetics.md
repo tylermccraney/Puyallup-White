@@ -10,7 +10,7 @@ Statistical phasing of haplotypes with `haplo.stats::haplo.em()`.
 
 ![](run-timing-genetics_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->![](run-timing-genetics_files/figure-gfm/unnamed-chunk-3-2.png)<!-- -->![](run-timing-genetics_files/figure-gfm/unnamed-chunk-3-3.png)<!-- -->
 
-I changed the pallette for *asssignment* to avoid confusion with
+I need to change the palette for *asssignment* to avoid confusion with
 *allele* or *genotype*.
 
 ![](run-timing-genetics_files/figure-gfm/unnamed-chunk-4-1.png)<!-- -->![](run-timing-genetics_files/figure-gfm/unnamed-chunk-4-2.png)<!-- -->

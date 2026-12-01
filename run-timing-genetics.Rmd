@@ -315,7 +315,7 @@ gg5
 ```
 
 
-I changed the pallette for _asssignment_ to avoid confusion with _allele_ or _genotype_.    
+I need to change the palette for _asssignment_ to avoid confusion with _allele_ or _genotype_.    
 
 
 ```{r, echo=FALSE, fig.width=8, fig.height=8}
