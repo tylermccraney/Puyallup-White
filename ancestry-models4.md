@@ -62,7 +62,7 @@ ord <- orderInds(pop=pop, q=q)
 
 par(mar=c(5, 4, 4, 2) + 0.1)
 
-plotAdmix(q=q, pop=pop, ord=ord)
+plotAdmix(q=q, pop=pop, ord=ord, colorpal=hcl.colors(2, rev=TRUE), drawindslines=FALSE)
 ```
 
 ![](ancestry-models4_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->
@@ -75,17 +75,17 @@ plotCorRes(cor_mat=r, pop=pop, ord=ord, title="Admixture evaluation as correlati
 
 - Strong Positive Correlations Within “Fall” and “Hybrid” (Dark Red
   Blocks on the Diagonal): The bottom-right squares for Hybrid and Fall
-  are solid dark red (≈ +0.20 to +0.25). Fish within these groups share
-  substantial genetic similarity that the K=2 model fails to
-  explain—typically a sign of unmodeled substructure (e.g., distinct
-  sub-populations or tributaries lumped together) or recent
-  bottlenecks/drift within the Fall/Hybrid lineages.
+  are solid red. Fish within these groups share substantial genetic
+  similarity that the K=2 model fails to explain—typically a sign of
+  unmodeled substructure (e.g., distinct sub-populations or tributaries
+  lumped together) or recent bottlenecks/drift within the Fall/Hybrid
+  lineages.
 
 - Strong Negative Correlations Between “Spring” and “Fall/Hybrid” (Dark
   Blue Off-Diagonal Bands): The upper-left region comparing Spring
-  against Hybrid and Fall is heavily saturated in dark blue (≈ -0.25).
-  Because K=2 forces all fish onto a single two-source axis, individuals
-  with different evolutionary histories are artificially forced to share
+  against Hybrid and Fall is heavily saturated in blue. Because K=2
+  forces all fish onto a single two-source axis, individuals with
+  different evolutionary histories are artificially forced to share
   ancestral components, producing opposite residual errors.
 
 - Heterogeneity Within “Spring”: In the individual-level triangle (left
