@@ -522,3 +522,12 @@ The ancestry of these phenotypically-spring White River NORs with 'Unknown' and 
 ### Final thoughts
 
 One could hypothesize the WRS 'Fall'-assigned NORs are actually F1 hybrids of WRS and some other population (possibly GRF, or maybe local Puyallup River fall), and the 'Unknown' WRS NORs are progeny of the F1 hybrids that backcrossed with WRS. However, one must also consider the scenario of a population bottleneck of WRS.  Parentage Based Tagging (PBT) of WRS NORs and HORs together with GRF could provide some answers regarding the source of putative hybrids. Additionally, one may want to compare genetic diversity of the _GREB1L/ROCK1_ region (33 linked SNPs) to the neutral genetic background analyzed here (~250 SNPs).      
+
+```{r, echo=FALSE}
+tibl2 <- 
+  left_join(
+    x=rownames_to_column(tbl2, var="ID") |> select(ID), 
+    y=tibl2s)
+
+saveRDS(object=tibl2, file="../data/tibl2.rds")
+```
