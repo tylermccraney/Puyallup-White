@@ -42,7 +42,7 @@ tibl2c <- filter(tibl2, !is.na(V1))
 ``` zsh
 cd ~/Library/CloudStorage/GoogleDrive-tmccraney@nwifc.org/My Drive/Puyallup-White/admixture
 
-/Users/tylermccraney/evalAdmix/evalAdmix -plink gdatw3 -fname gdatw3.2.P -qname gdatw3.2.Q -method corrected -P 9 -o gdatw3.2.txt
+evalAdmix -plink gdatw3 -fname gdatw3.2.P -qname gdatw3.2.Q -method corrected -P 9 -o gdatw3.2.txt
 ```
 
 ``` r
@@ -52,11 +52,13 @@ pop <- as.character(filter(tibl2, !is.na(Q))$Q) # N length character vector with
 
 names(pop) <- filter(tibl2, !is.na(Q))$ID
 
-q <- as.matrix(read.table("~/Library/CloudStorage/GoogleDrive-tmccraney@nwifc.org/My Drive/Puyallup-White/admixture/gdatw3.2.Q")) # admixture porpotions q is optional for visualization but if used for ordering plot might look better
+q <- as.matrix(read.table("~/Library/CloudStorage/GoogleDrive-tmccraney@nwifc.org/My Drive/Puyallup-White/admixture/gdatw3.2.Q"))
+
 rownames(q) <- filter(tibl2, !is.na(Q))$ID
+
 r <- as.matrix(read.table("~/Library/CloudStorage/GoogleDrive-tmccraney@nwifc.org/My Drive/Puyallup-White/admixture/gdatw3.2.txt"))
 
-ord <- orderInds(pop=pop, q=q) # ord is optional but this make it easy that admixture and correlation of residuals plots will have individuals in same order
+ord <- orderInds(pop=pop, q=q)
 
 par(mar=c(5, 4, 4, 2) + 0.1)
 
@@ -66,10 +68,10 @@ plotAdmix(q=q, pop=pop, ord=ord)
 ![](ancestry-models4_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->
 
 ``` r
-plotCorRes(cor_mat=r, pop=pop, ord=ord, title="Admixture evaluation as correlation of residuals", max_z=0.25, min_z=-0.25)
+plotCorRes(cor_mat=r, pop=pop, ord=ord, title="Admixture evaluation as correlation of residuals", max_z=0.5, min_z=-0.5)
 ```
 
-![](ancestry-models4_files/figure-gfm/unnamed-chunk-3-2.png)<!-- -->
+![](ancestry-models4_files/figure-gfm/unnamed-chunk-4-1.png)<!-- -->
 
 - Strong Positive Correlations Within “Fall” and “Hybrid” (Dark Red
   Blocks on the Diagonal): The bottom-right squares for Hybrid and Fall
