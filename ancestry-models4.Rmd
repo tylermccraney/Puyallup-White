@@ -35,7 +35,7 @@ tibl2c <- filter(tibl2, !is.na(V1))
 
 
 
-```{zsh}
+```{zsh, eval=FALSE}
 cd ~/Library/CloudStorage/GoogleDrive-tmccraney@nwifc.org/My Drive/Puyallup-White/admixture
 
 /Users/tylermccraney/evalAdmix/evalAdmix -plink gdatw3 -fname gdatw3.2.P -qname gdatw3.2.Q -method corrected -P 9 -o gdatw3.2.txt

@@ -45,13 +45,6 @@ cd ~/Library/CloudStorage/GoogleDrive-tmccraney@nwifc.org/My Drive/Puyallup-Whit
 /Users/tylermccraney/evalAdmix/evalAdmix -plink gdatw3 -fname gdatw3.2.P -qname gdatw3.2.Q -method corrected -P 9 -o gdatw3.2.txt
 ```
 
-    ## zsh:cd:1: no such file or directory: Drive/Puyallup-White/admixture Drive/Puyallup-White/Puyallup-White
-    ## WARNING: -method corrected does not use multithreading; running single-threaded regardless of -P 9.
-    ## NOTE: -minMaf / -minLrt / -minInd are beagle/NGSadmix-em filters and have no effect with -method corrected on -plink input.
-    ## can't open:gdatw3.2.Q
-    ## evalAdmix version 1.0
-    ## /Users/tylermccraney/evalAdmix/evalAdmix -plink gdatw3 -fname gdatw3.2.P -qname gdatw3.2.Q -method corrected -P 9 -o gdatw3.2.txt
-
 ``` r
 source("~/evalAdmix/visFuns.R")
 
